@@ -14,6 +14,7 @@ event test_no_target ( )
 event test_click_keeps_focus ( )
 event test_clickable_keeps_focus ( )
 event test_multitable_accelerators ( )
+event test_nearest_right_and_below ( )
 end type
 global n_cst_ust_mnemonic_tests n_cst_ust_mnemonic_tests
 
@@ -210,6 +211,33 @@ assertEquals("&Table", Asc(luo_page.st_table.of_GetMnemonic()), luo_page.ddlb_ta
 assertEquals("Uni&que Key Column(s)", Asc(luo_page.st_keycolumns.of_GetMnemonic()), luo_page.lb_keycolumns.Accelerator)
 assertEquals("Updateable &Column(s)", Asc(luo_page.st_updatecolumns.of_GetMnemonic()), luo_page.lb_updatecolumns.Accelerator)
 Destroy luo_page
+end event
+
+event test_nearest_right_and_below();// Of two controls to the right of the label, or two below it, the nearer one,
+// whether it comes first or second in the window's controls (isle_right and isle_below
+// were opened before isle_accel)
+
+// To the right: the nearer one first, then second
+isle_accel.Move(1200, 200)
+assertEquals("right, nearer first", 1, ist.of_FocusMnemonicTarget())
+assertTrue("isle_right has focus", of_HasFocus(isle_right))
+
+isle_start.SetFocus()
+isle_right.X = 1700
+assertEquals("right, nearer second", 1, ist.of_FocusMnemonicTarget())
+assertTrue("isle_accel has focus", of_HasFocus(isle_accel))
+
+// Below, with nothing to the right: the nearer one first, then second
+isle_start.SetFocus()
+isle_right.Y = 1000
+isle_accel.Move(10, 700)
+assertEquals("below, nearer first", 1, ist.of_FocusMnemonicTarget())
+assertTrue("isle_below has focus", of_HasFocus(isle_below))
+
+isle_start.SetFocus()
+isle_below.Y = 1000
+assertEquals("below, nearer second", 1, ist.of_FocusMnemonicTarget())
+assertTrue("isle_accel has focus below", of_HasFocus(isle_accel))
 end event
 
 on n_cst_ust_mnemonic_tests.create
