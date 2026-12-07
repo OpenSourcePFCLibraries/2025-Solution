@@ -11,7 +11,7 @@ n_ExampleAppManager gnv_app
 end variables
 
 global type pfcexamp from application
- string appruntimeversion = "25.1.0.6430"
+ string appruntimeversion = "25.1.0.6464"
 string appicon = "images\pfcexamp.ico"
 integer highdpimode = 0
 end type
